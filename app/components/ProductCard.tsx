@@ -20,7 +20,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -5, scale: 1.02 }}
         transition={{ duration: 0.5 }}>
-        <div className="bg-white/80">
+        <div className="bg-white/5">
           <Image
             src={product.image}
             alt={product.title}
