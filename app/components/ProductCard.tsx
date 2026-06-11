@@ -1,0 +1,36 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "motion/react";
+
+import { Product } from "../types/product";
+import { formatPrice } from "../lib/formatters";
+
+type ProductCardProps = {
+  product: Product;
+};
+
+export default function ProductCard({ product }: ProductCardProps) {
+  return (
+      <motion.div
+        className="overflow-hidden bg-white/5 border-2 border-white/50 rounded-xl"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -5, scale: 1.02 }}
+        transition={{ duration: 0.5 }}>
+        <div className="bg-white/80">
+          <Image
+            src={product.image}
+            alt={product.title}
+            width={220}
+            height={180}
+            className="w-full h-64 object-contain p-4"
+          />
+        </div>
+        <div className="flex flex-col gap-2 p-4">
+          <p className="text-xs sm:text-base">{product.title.slice(0, 20)}</p>
+          <p className="text-sm sm:text-base">{formatPrice(product.price)}</p>
+        </div>
+      </motion.div>
+  );
+}
