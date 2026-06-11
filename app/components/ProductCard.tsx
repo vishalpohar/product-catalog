@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "motion/react";
 
 import { Product } from "../types/product";
@@ -12,6 +13,7 @@ type ProductCardProps = {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
+    <Link href={`/products/${product.id}`}>
       <motion.div
         className="overflow-hidden bg-white/5 border-2 border-white/50 rounded-xl"
         initial={{ opacity: 0, y: 20 }}
@@ -32,5 +34,6 @@ export default function ProductCard({ product }: ProductCardProps) {
           <p className="text-sm sm:text-base">{formatPrice(product.price)}</p>
         </div>
       </motion.div>
+    </Link>
   );
 }
