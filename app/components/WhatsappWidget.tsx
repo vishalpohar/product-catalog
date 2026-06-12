@@ -13,7 +13,7 @@ export default function WhatsappWidget() {
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-12 h-12 rounded-full bg-green-500 text-white shadow-lg hover:scale-110 transition"
       aria-label="Chat on WhatsApp">
-      <Image src="whatsapp.svg" alt="whatsapp" width={30} height={30} />
+      <Image src="/whatsapp.svg" alt="whatsApp" width={30} height={30} />
     </a>
   );
 }

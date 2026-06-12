@@ -17,15 +17,21 @@ export default function ProductCard({ product }: ProductCardProps) {
       <motion.div
         className="overflow-hidden bg-white/5 border-2 border-white/50 rounded-xl"
         initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         whileHover={{ y: -5, scale: 1.02 }}
-        transition={{ duration: 0.5 }}>
+        transition={{ duration: 0.3 }}>
         <div className="bg-white/5">
           <Image
             src={product.image}
             alt={product.title}
             width={220}
             height={180}
+            sizes="
+              (max-width: 768px) 50vw,
+              (max-width: 1024px) 33vw,
+              220px
+            "
             className="w-full h-64 object-contain p-4"
           />
         </div>
